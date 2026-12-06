@@ -349,7 +349,7 @@ async function vMehr(){
  const f=(k,l,step="1")=>`<div class="row between" style="margin-top:8px"><span>${l}</span><input type="number" step="${step}" inputmode="decimal" value="${p[k]}" ${on("p"+k,async e=>{p[k]=+e.target.value;await kvSet("profil",p)})}></div>`;
  return `<header><h1>Mehr</h1></header>
  <div class="card"><b>Lebensmitteldatei</b><div class="quiet small" style="margin:4px 0 8px">${bls?`Geladen: ${bls.meta.n} Lebensmittel (${esc(bls.meta.quelle)})`:"Noch nicht geladen. Datei bls.json aus „Dateien“ auswählen."}</div>
- <input type="file" accept=".json,application/json" ${on("blsf",blsImport)}></div>
+ <input type="file" ${on("blsf",blsImport)}></div>
  <div class="card"><b>Profil</b>
  <div class="row between" style="margin-top:8px"><span>Modus</span><select style="width:auto" ${on("pm",async e=>{p.modus=e.target.value;await kvSet("profil",p);render()})}><option value="training" ${p.modus==="training"?"selected":""}>Training</option><option value="einfach" ${p.modus==="einfach"?"selected":""}>Einfach</option></select></div>
  ${f("gewicht","Gewicht (kg, 7-Tage-Mittel)","0.1")}${f("grundbedarf","Grundbedarf ohne Training (kcal)")}
@@ -362,8 +362,8 @@ async function vMehr(){
  <div class="quiet small" style="margin:4px 0 8px">Tageswerte für das Trainingscockpit: nur Summen pro Tag, keine Mahlzeiten. Am besten in iCloud Drive → Ordner „Ernaehrung“ sichern.</div>
  <button class="big" ${on("exp",exportTage)}>Tageswerte exportieren</button>
  <button class="big" style="margin-top:8px" ${on("bak",backup)}>Vollständige Sicherung</button>
- <label>Sicherung wiederherstellen</label><input type="file" accept=".json" ${on("rest",restore)}></div>
- <div class="card quiet small">Alle Daten liegen nur auf diesem Gerät. Nährwerte: Bundeslebensmittelschlüssel (BLS) 4.0, Max Rubner-Institut. Orientierungswerte, keine medizinische Beratung. Version 0.1</div>`;
+ <label>Sicherung wiederherstellen</label><input type="file" ${on("rest",restore)}></div>
+ <div class="card quiet small">Alle Daten liegen nur auf diesem Gerät. Nährwerte: Bundeslebensmittelschlüssel (BLS) 4.0, Max Rubner-Institut. Orientierungswerte, keine medizinische Beratung. Version 0.1.1</div>`;
 }
 async function blsImport(e){
  const f=e.target.files[0]; if(!f) return;
